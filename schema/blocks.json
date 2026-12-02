@@ -549,7 +549,7 @@
     },
     "features": {
         "label": "Features / steps",
-        "description": "Eyebrow, heading, intro and a repeater of numbered feature steps.",
+        "description": "Eyebrow, heading, intro and a repeater of steps (optional number, title, rich-text description), laid out as a grid of cards. For a short numbered sequence among other card rows, Cards with the Steps layout does the same job.",
         "icon": "heroicon-o-list-bullet",
         "preview": [
             "heading",

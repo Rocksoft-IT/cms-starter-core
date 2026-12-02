@@ -44,11 +44,15 @@ const revealModifier = revealClass(reveal)
             const isEven = i % 2 === 1
             return (
               <div class={`features-card surface-light ${isEven ? 'features-card-bottom' : 'features-card-top'}`}>
-                <div class="features-number-badge">
-                  <span class="font-brand font-bold text-black [font-size:calc(18px*var(--type-scale,1))]">
-                    {step.number}
-                  </span>
-                </div>
+                {/* Only when there is a numeral to show: most authored steps leave `number`
+                    blank, and an always-on badge painted an empty accent square on each card. */}
+                {step.number?.trim() && (
+                  <div class="features-number-badge">
+                    <span class="font-brand font-bold text-black [font-size:calc(18px*var(--type-scale,1))]">
+                      {step.number}
+                    </span>
+                  </div>
+                )}
                 <div class="features-card-content">
                   <h3 class="font-brand font-bold [font-size:calc(24px*var(--type-scale,1))] leading-[1]">
                     {step.title}

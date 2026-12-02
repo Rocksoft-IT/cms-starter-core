@@ -462,21 +462,24 @@ export const coreShortcuts: Record<string, string> = {
     '[&.is-note]:rounded-[12px] [&.is-note]:p-6',
 
   // ── Features block ───────────────────────────────────────────────────────
-  // The step cards alternate sides, so `features-card-top`/`-bottom` are alignment only. The
-  // number badge takes the brand accent rather than the `--color-jonquil` it used to fall back
-  // to — that token was never in any palette, so the yellow came from a hardcoded fallback.
+  // A grid of numbered step cards at the content width (#2511). It used to be a 720px single
+  // column with the cards alternating sides (`features-card-top`/`-bottom` = `self-start`/
+  // `self-end`): tall, hard to scan, and redrawn as a grid by nearly every site that used it
+  // (rocksoft, kwalitet-pl, allteck, raw-operations each undid it in their own layer). The grid is
+  // the default now, so a site keeps a zigzag or a timeline only as a deliberate custom section.
+  //
+  // `features-card-top`/`-bottom` stay as keys and in the markup: they are a seam sites style
+  // against (core-styling-seams), and `self-stretch` is what a grid item wants anyway, so cards in
+  // one row share a height. The badge takes the brand accent; it renders only when the step has a
+  // number (Features.astro), so an unnumbered step no longer shows an empty square.
   'section-features': 'section-y',
-  'features-inner': 'container-narrow',
-  // `w-full max-w-[720px]` rather than the `w-[720px] max-w-full` it used to carry: identical
-  // rendering, but it states the measure as a max-width like every other container in core.
-  'features-component': 'flex flex-col gap-16 w-full max-w-[720px] mx-auto',
-  'features-steps': 'flex flex-col gap-16',
-  'features-card':
-    'flex flex-row items-center gap-5 p-6 max-w-[400px] bg-surface rounded-[12px] ' +
-    'max-sm:max-w-full max-sm:self-stretch',
-  'features-card-top': 'self-start',
-  'features-card-bottom': 'self-end',
-  'features-number-badge': 'flex items-center justify-center shrink-0 w-14 h-14 bg-accent rounded-[8px]',
+  'features-inner': 'container-global',
+  'features-component': 'flex flex-col gap-10 w-full',
+  'features-steps': 'grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-5',
+  'features-card': 'flex flex-col items-start gap-4 p-6 h-full bg-surface rounded-[12px]',
+  'features-card-top': 'self-stretch',
+  'features-card-bottom': 'self-stretch',
+  'features-number-badge': 'flex items-center justify-center shrink-0 w-12 h-12 bg-accent rounded-[8px]',
 
   // ── FAQ block ───────────────────────────────────────────────────────────────
   // A single-open accordion, or the same cards always open (`faq-item-static`, at the end of this
